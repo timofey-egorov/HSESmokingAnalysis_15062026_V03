@@ -1,5 +1,5 @@
 # Smoking Trends in England: 1999 vs 2019
-** Health Survey for England (HSE) **
+Health Survey for England (HSE)
 
 ---
 
@@ -9,7 +9,7 @@ Smoking remains one of the leading causes of preventable death and disease in th
 
 This project answers the research question:
 
-> ** "Has the number of smokers decreased in the last 20 years in England?" **
+> "Has the number of smokers decreased in the last 20 years in England?"
 
 ---
 
@@ -53,19 +53,19 @@ This project answers the research question:
 - Lowercased all column names for consistency.
 - Selected 7 variables relevant to the research question.
 - Removed respondents under 16 years old.
-- Replaced coded missing values (`-1`, `-8`, `-9`) with `NaN`.
+- Replaced coded missing values (-1, -8, -9) with `NaN`.
 - Added a `year` column (value: `1999`) for later dataset merging.
 - Renamed `cigst1` to a unified name for cross-year compatibility.
 
-### 2019 Dataset (`Cleaned2019_HSE_data.ipynb`)
+### 2019 Dataset (Cleaned2019_HSE_data.ipynb)
 - Same pipeline as 1999 with two additional notes:
-  - Source `.dta` file was located in the wrong folder (UKDA-4365 instead of UKDA-8860) — handled programmatically.
-  - Smoking variable was renamed with `_19` suffix in 2019 (e.g. `cigst1_19`) — normalised to match 1999 naming.
-- Added a `year` column (value: `2019`).
+  - Source .dta file was located in the wrong folder (UKDA-4365 instead of UKDA-8860) — handled programmatically.
+  - Smoking variable was renamed with _19 suffix in 2019 (e.g. cigst1_19) — normalised to match 1999 naming.
+- Added a year column (value: 2019).
 
-### Unification (`Unification1999_2019.ipynb`)
+### Unification (Unification1999_2019.ipynb)
 - Concatenated both cleaned datasets into a single DataFrame.
-- Created a binary `smoker` column: `1` if current cigarette smoker, `0` if not.
+- Created a binary smoker column: 1 if current cigarette smoker, 0 if not.
 - Final unified dataset: ~16,000 adult observations across both years.
 
 ---
@@ -88,7 +88,7 @@ Both key variables (smoking status and survey year) are categorical. A Chi-Squar
 - H₀: There is no difference in the proportion of smokers between 1999 and 2019.
 - H₁: The proportion of smokers in 2019 is significantly lower than in 1999.
 
-**Significance level:** α = 0.05
+Significance level: α = 0.05
 
 ---
 
@@ -127,7 +127,7 @@ The significant decline in smoking rates reflects the cumulative effect of two d
 | Python (numpy, pandas, scipy, matplotlib) | Data cleaning, merging, statistical testing, visualisation |
 | Jupyter Notebooks | Analysis |
 | Tableau | Visualisation |
-| Chi-Square test (`scipy.stats.chi2_contingency`) | Hypothesis testing |
+| Chi-Square test (scipy.stats.chi2_contingency) | Hypothesis testing |
 
 ---
 
